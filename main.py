@@ -7,6 +7,7 @@ ENTRY = 'I deployed on Friday so the bug could spend the weekend with my team â€
 
 def main() -> None:
     assert 1 <= len(ENTRY) <= 140, "entry must fit the one-line cap"
+    assert ENTRY == ENTRY.strip() and "\n" not in ENTRY, "entry stays one line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(ENTRY + "\n")
