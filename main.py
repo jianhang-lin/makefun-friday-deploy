@@ -1,0 +1,16 @@
+#!/usr/bin/env python3
+"""Write this entry's one line to /output/entry.txt and print it."""
+import os
+
+ENTRY = 'I deployed on Friday so the bug could spend the weekend with my team — it brought the logs, I brought regrets, Monday brought witnesses.'
+
+
+def main() -> None:
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
+        fh.write(ENTRY + "\n")
+    print(ENTRY)
+
+
+if __name__ == "__main__":
+    main()
